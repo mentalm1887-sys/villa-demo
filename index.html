@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Villa Residence</title>
+<meta name="description" content="Take a scroll-controlled cinematic walkthrough of a luxury villa: grand foyer, living and dining halls, kitchen, master suite, pool, theatre and gardens.">
+<meta name="theme-color" content="#121110">
+<meta property="og:type" content="website"><meta property="og:title" content="The Villa Residence"><meta property="og:description" content="Take a scroll-controlled cinematic walkthrough of a luxury villa: grand foyer, living and dining halls, kitchen, master suite, pool, theatre and gardens.">
+<meta property="og:image" content="img/gallery/01-villa-exterior.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head><body>
+<a class="skip" href="#about">Skip the walkthrough</a>
+<header class="nav" id="nav">
+ <a class="mark" href="#home" data-nav="home">The Villa<small>Private Residence</small></a>
+ <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menu</b></button>
+ <nav id="menu" aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About</a><a href="#walkthrough" data-nav="walkthrough">Walkthrough</a><a href="#gallery" data-nav="gallery">Gallery</a><a href="#amenities" data-nav="amenities">Amenities</a><a href="#contact" data-nav="contact">Contact</a></nav>
+</header>
+<div id="home"></div>
+<main>
+<section id="walkthrough" class="walk" aria-label="Scroll-controlled walkthrough of the villa">
+ <div class="stage" id="stage">
+  <img class="poster" id="poster" src="img/scene/01-villa-exterior.jpg" alt="" fetchpriority="high">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="titles" id="titles"></div>
+  <ol class="rail" id="rail" aria-label="Locations"></ol>
+  <div class="hud"><span id="count">01 / 12</span><i><u id="bar"></u></i><a href="#about" data-nav="about">Skip tour</a></div>
+  <div class="cue" id="cue" aria-hidden="true">Scroll to descend<i></i></div>
+  <p class="loading" id="loading" role="status">Preparing the walkthrough</p>
+ </div>
+ <div id="static" class="static" hidden></div>
+</section>
+
+<section id="about" class="about ivory">
+ <div class="wrap">
+  <div class="lead">
+   <p class="kicker">About the Villa</p>
+   <h2>Classical proportion, composed for the way you live</h2>
+   <p class="intro">Approached by a stone drive and wrapped in mature trees, the villa moves from formal arrival rooms to relaxed family spaces, then out to water and garden. Each room has its own character. Together they make a home that is as comfortable for a quiet morning as for a long table of guests.</p>
+  </div>
+  <div class="spread">
+   <figure class="tall"><img src="img/gallery/03-entrance-foyer.jpg" alt="Marble foyer with twin curved staircases and a chandelier" width="800" height="600" loading="lazy" decoding="async"><figcaption>Grand Entrance Foyer</figcaption></figure>
+   <div class="copy"><h3>Architectural highlights</h3>
+    <dl>
+     <div><dt>A ceremonial foyer</dt><dd>Twin curved staircases, slender columns and a polished marble floor set the tone on arrival.</dd></div>
+     <div><dt>Volume and light</dt><dd>The living hall rises two storeys behind dark-framed glazing, with an open stair and gallery above.</dd></div>
+     <div><dt>Crafted ceilings</dt><dd>Deep cornices, coffered panels and decorative plasterwork run through the principal rooms.</dd></div>
+    </dl></div>
+  </div>
+  <div class="spread flip">
+   <figure class="wide"><img src="img/gallery/04-living-hall.jpg" alt="Double-height living hall with pale sofas and a linear fireplace" width="980" height="653" loading="lazy" decoding="async"><figcaption>Main Living Hall</figcaption></figure>
+   <div class="copy"><h3>A life of ease</h3>
+    <p>Mornings begin at the kitchen island with the garden doors open. Afternoons drift between pool and pergola. When the lamps come on, there is a formal dining hall for occasions and a private theatre for staying in.</p>
+    <p>Marble, timber, brass and silk are used generously and without fuss, so the house feels considered rather than staged.</p></div>
+  </div>
+  <div class="duo"><figure class=""><img src="img/gallery/07-master-bedroom.jpg" alt="Spacious bedroom with sitting areas and tall draped windows" width="3000" height="2001" loading="lazy" decoding="async"><figcaption>Master Bedroom</figcaption></figure><figure class=""><img src="img/gallery/10-outdoor-dining.jpg" alt="Timber pergola with dining table and woven sofas" width="1024" height="683" loading="lazy" decoding="async"><figcaption>Outdoor Dining Area</figcaption></figure></div>
+ </div>
+</section>
+
+<section id="gallery" class="gallery">
+ <div class="wrap">
+  <p class="kicker">Gallery</p><h2>Twelve views of the residence</h2>
+  <ul class="grid"><li><button class="card" type="button" data-i="0" aria-label="Open Villa Exterior"><img src="img/gallery/01-villa-exterior.jpg" alt="Aerial view of the villa, its circular drive and gardens" width="1024" height="683" loading="lazy" decoding="async"><span class="card-cap"><b>01</b>Villa Exterior</span></button></li><li><button class="card" type="button" data-i="1" aria-label="Open Main Entrance"><img src="img/gallery/02-main-entrance.jpg" alt="Columned portico and black double doors behind clipped parterres" width="1200" height="1013" loading="lazy" decoding="async"><span class="card-cap"><b>02</b>Main Entrance</span></button></li><li><button class="card" type="button" data-i="2" aria-label="Open Grand Entrance Foyer"><img src="img/gallery/03-entrance-foyer.jpg" alt="Marble foyer with twin curved staircases and a chandelier" width="800" height="600" loading="lazy" decoding="async"><span class="card-cap"><b>03</b>Grand Entrance Foyer</span></button></li><li><button class="card" type="button" data-i="3" aria-label="Open Main Living Hall"><img src="img/gallery/04-living-hall.jpg" alt="Double-height living hall with pale sofas and a linear fireplace" width="980" height="653" loading="lazy" decoding="async"><span class="card-cap"><b>04</b>Main Living Hall</span></button></li><li><button class="card" type="button" data-i="4" aria-label="Open Formal Dining Hall"><img src="img/gallery/05-dining-hall.jpg" alt="Long dining table with blue chairs beneath a crystal chandelier" width="727" height="484" loading="lazy" decoding="async"><span class="card-cap"><b>05</b>Formal Dining Hall</span></button></li><li><button class="card" type="button" data-i="5" aria-label="Open Luxury Kitchen"><img src="img/gallery/06-kitchen.jpg" alt="Kitchen with dark stone island, cane stools and garden doors" width="984" height="656" loading="lazy" decoding="async"><span class="card-cap"><b>06</b>Luxury Kitchen</span></button></li><li><button class="card" type="button" data-i="6" aria-label="Open Master Bedroom"><img src="img/gallery/07-master-bedroom.jpg" alt="Spacious bedroom with sitting areas and tall draped windows" width="3000" height="2001" loading="lazy" decoding="async"><span class="card-cap"><b>07</b>Master Bedroom</span></button></li><li><button class="card" type="button" data-i="7" aria-label="Open Luxury Bathroom"><img src="img/gallery/08-bathroom.jpg" alt="Marble bathroom with freestanding bath, twin showers and vanity" width="991" height="661" loading="lazy" decoding="async"><span class="card-cap"><b>08</b>Luxury Bathroom</span></button></li><li><button class="card" type="button" data-i="8" aria-label="Open Swimming Pool"><img src="img/gallery/09-swimming-pool.jpg" alt="Illuminated pool and spa beside a red-brick wing at dusk" width="1600" height="1067" loading="lazy" decoding="async"><span class="card-cap"><b>09</b>Swimming Pool</span></button></li><li><button class="card" type="button" data-i="9" aria-label="Open Outdoor Dining Area"><img src="img/gallery/10-outdoor-dining.jpg" alt="Timber pergola with dining table and woven sofas" width="1024" height="683" loading="lazy" decoding="async"><span class="card-cap"><b>10</b>Outdoor Dining Area</span></button></li><li><button class="card" type="button" data-i="10" aria-label="Open Private Home Theatre"><img src="img/gallery/11-home-theatre.jpg" alt="Home theatre with leather recliners and a large screen" width="1536" height="1024" loading="lazy" decoding="async"><span class="card-cap"><b>11</b>Private Home Theatre</span></button></li><li><button class="card" type="button" data-i="11" aria-label="Open Garden Villa"><img src="img/gallery/12-garden-villa.jpg" alt="Stone manor seen along a lavender-lined garden path" width="1376" height="768" loading="lazy" decoding="async"><span class="card-cap"><b>12</b>Garden Villa</span></button></li></ul>
+ </div>
+</section>
+
+<section id="amenities" class="amenities ivory">
+ <div class="wrap">
+  <p class="kicker">Amenities</p><h2>Everything within the grounds</h2>
+  <ul class="am"><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36zM24 17a7 7 0 1 0 0 14a7 7 0 1 0 0-14zM24 21v6"/></svg><h3>Arrival Court</h3><p>A circular stone drive around a central water feature, with paved parking alongside.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V8h28v32M10 24h28M24 8v32"/></svg><h3>Double-Height Living</h3><p>Full-height glazing, a mezzanine overlook and a linear fireplace.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v9M14 20c0 8 20 8 20 0M14 20v-5M24 21v-8M34 20v-5M6 33h36M12 33v10M36 33v10"/></svg><h3>Formal Dining</h3><p>A long table for large gatherings beneath a crystal chandelier.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22h36M10 22v20h28V22M18 42V22M30 22v-8a5 5 0 0 0-10 0"/></svg><h3>Island Kitchen</h3><p>A dark stone island with seating, integrated ovens and a wine cooler.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40V16M5 30h38v10M43 30v-6a5 5 0 0 0-5-5H21v11M13 20a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7"/></svg><h3>Master Suite</h3><p>Bed, lounge seating, writing desk and fireplace in one generous room.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25h36c0 10-7 15-18 15S6 35 6 25zM12 25V11a4 4 0 0 1 8 0M14 40l-2 4M34 40l2 4"/></svg><h3>Marble Bathroom</h3><p>Freestanding bath, walk-in twin showers and a double vanity.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 32q5-5 10 0t10 0t10 0t8 0M5 40q5-5 10 0t10 0t10 0t8 0M16 27V9a5 5 0 0 1 10 0M32 27V9a5 5 0 0 1 10 0M16 18h16"/></svg><h3>Pool and Spa</h3><p>An illuminated tiled pool with a raised spa and stepping stones.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h40M7 19h34M11 12v31M37 12v31M16 8v8M24 8v8M32 8v8M17 33h14M20 33v10M28 33v10"/></svg><h3>Pergola Terrace</h3><p>Covered outdoor dining and lounge seating under heavy timber beams.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v22H6zM20 14l10 5-10 5zM9 43v-7h8v7M20 43v-7h8v7M31 43v-7h8v7"/></svg><h3>Private Theatre</h3><p>Tiered leather recliners, a wide screen and concealed step lighting.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V28M24 5l11 23H13zM6 44h36M9 44a5 6 0 0 1 8-8M39 44a5 6 0 0 0-8-8"/></svg><h3>Formal Gardens</h3><p>Sculpted hedging, lavender walks and open lawns.</p></li></ul>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="wrap two">
+  <div class="pitch"><p class="kicker">Enquiries</p><h2>Experience Luxury Living</h2>
+   <p>Discover a property where architecture, elegance and comfort come together.</p></div>
+  <form id="enquiry" novalidate>
+   <label for="f-name">Full Name<input id="f-name" name="name" autocomplete="name" maxlength="100" required><em></em></label>
+   <label for="f-phone">Phone Number<input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required><em></em></label>
+   <label for="f-email">Email Address<input id="f-email" name="email" type="email" autocomplete="email" maxlength="150" required><em></em></label>
+   <label for="f-interest">Interested In<select id="f-interest" name="interest" required><option value="">Please choose</option><option>Private viewing</option><option>Purchase enquiry</option><option>Price and availability</option><option>Property information</option><option>Something else</option></select><em></em></label>
+   <label for="f-message" class="full">Message<textarea id="f-message" name="message" rows="4" maxlength="1500" required></textarea><em></em></label>
+   <input class="trap" id="f-company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="full actions"><button type="submit" id="send">Submit Enquiry</button><p id="status" role="status" aria-live="polite"></p></div>
+  </form>
+ </div>
+ <div class="wrap inbox" id="inbox" hidden><h3>Received enquiries</h3><p class="note">Only you, as the owner, see this list.</p><div id="inbox-list"></div></div>
+</section>
+</main>
+<footer><span class="mark">The Villa<small>Private Residence</small></span><a href="#home" data-nav="home">Return to the top</a></footer>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+ <button type="button" class="x" id="b-close" aria-label="Close preview">&#10005;</button>
+ <button type="button" class="arrow l" id="b-prev" aria-label="Previous image">&#8592;</button>
+ <figure><img id="b-img" alt=""><figcaption id="b-cap"></figcaption></figure>
+ <button type="button" class="arrow r" id="b-next" aria-label="Next image">&#8594;</button>
+</div>
+<script src="js/config.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body></html>
